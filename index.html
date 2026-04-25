@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>掌龙算法量化对冲基金1号FOF子基金 | 新加坡VCC架构 · 法律合同全案</title>
+    <!-- Google Fonts & 字体系统 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Swiper JS / CSS (滑动切换核心) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0E17;
+            color: #EFF3FC;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* 奢华金融色调：深邃黑金 + 香槟金 */
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F3E3A8;
+            --gold-dark: #9E7B2C;
+            --deep-bg: #0A0E17;
+            --slate-card: #111827;
+            --border-light: #253041;
+            --text-muted: #9CA3AF;
+            --glow: rgba(212, 175, 55, 0.25);
+        }
+
+        /* 整体滑动容器 */
+        .swiper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .swiper-slide {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) #2a3a4e;
+            background: radial-gradient(ellipse at 20% 30%, #0F172A, #070B12);
+        }
+        .swiper-slide::-webkit-scrollbar {
+            width: 5px;
+        }
+        .swiper-slide::-webkit-scrollbar-track {
+            background: #1E2A3A;
+            border-radius: 8px;
+        }
+        .swiper-slide::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 8px;
+        }
+
+        /* 内容容器 */
+        .slide-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 32px 70px;
+        }
+
+        /* 首页特殊装饰 */
+        .hero-glow {
+            position: relative;
+        }
+        .hero-glow::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            border-radius: 50%;
+        }
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212,175,55,0.12);
+            border: 1px solid rgba(212,175,55,0.35);
+            border-radius: 100px;
+            padding: 6px 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: var(--gold-light);
+            backdrop-filter: blur(4px);
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, #E9D49C 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            border-left: 3px solid var(--gold);
+            padding-left: 24px;
+            margin: 24px 0 40px 0;
+            font-weight: 400;
+        }
+
+        /* 卡片 - 高级玻璃质感 */
+        .legal-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 32px;
+            padding: 36px 40px;
+            margin-bottom: 32px;
+            transition: all 0.3s ease;
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+        }
+        .legal-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 30px 50px -15px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,175,55,0.1);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            border-left: 5px solid var(--gold);
+            padding-left: 24px;
+        }
+
+        .section-subtitle {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 32px 0 18px 0;
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .clause-block {
+            margin: 1.2rem 0;
+            line-height: 1.65;
+            font-size: 0.95rem;
+            color: #E5E7EB;
+        }
+        .clause-num {
+            font-weight: 700;
+            color: var(--gold);
+            margin-right: 12px;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+        hr {
+            border-color: #2A3A4E;
+            margin: 28px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: #0F172A;
+            border-radius: 20px;
+            overflow: hidden;
+            font-size: 0.88rem;
+        }
+        th, td {
+            border: 1px solid #2D3A4E;
+            padding: 14px 18px;
+            vertical-align: top;
+        }
+        th {
+            background: #1A2538;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+        .signature-area {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            border-top: 1px dashed #3E4F67;
+            padding-top: 30px;
+            gap: 24px;
+        }
+        .contact-strip {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 80px;
+            padding: 14px 32px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            border: 1px solid rgba(212,175,55,0.3);
+            font-weight: 500;
+        }
+        .contact-strip i {
+            color: var(--gold);
+            width: 28px;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid #1F2B3F;
+            padding-top: 28px;
+        }
+
+        /* 导航控件 高级极简 */
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--gold);
+            background: rgba(17,24,39,0.7);
+            width: 46px;
+            height: 46px;
+            border-radius: 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,175,55,0.4);
+            transition: 0.2s;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background: var(--gold-dark);
+            color: #fff;
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .swiper-pagination-bullet {
+            background: #5B6E8C;
+            opacity: 0.5;
+            width: 10px;
+            height: 10px;
+        }
+        .swiper-pagination-bullet-active {
+            background: var(--gold);
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* 选项卡导航 精致且固定 */
+        .tabs-nav {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(10,14,23,0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 60px;
+            padding: 8px 24px;
+            border: 1px solid rgba(212,175,55,0.35);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #B9C7D9;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+        }
+        .tab-btn i {
+            margin-right: 8px;
+            font-size: 0.8rem;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: rgba(212,175,55,0.2);
+            color: var(--gold-light);
+            box-shadow: 0 2px 8px rgba(212,175,55,0.2);
+        }
+        .swiper-slide {
+            padding-top: 80px;
+        }
+        @media (max-width: 780px) {
+            .tabs-nav { top: 10px; padding: 6px 12px; gap: 4px; }
+            .tab-btn { padding: 5px 12px; font-size: 0.7rem; }
+            .swiper-slide { padding-top: 70px; }
+            .slide-content { padding: 20px 18px 50px; }
+            .legal-card { padding: 24px 20px; }
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+
+        /* 金色装饰线 */
+        .gold-border-bottom {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin: 12px 0 20px;
+        }
+        .stat-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 32px 0;
+        }
+        .stat-item {
+            flex: 1;
+            background: rgba(212,175,55,0.05);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        .disclaimer-gold {
+            background: rgba(212,175,55,0.05);
+            border-left: 4px solid var(--gold);
+            padding: 18px 24px;
+            border-radius: 20px;
+            margin: 24px 0;
+            font-size: 0.85rem;
+        }
+        a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="tabs-nav" id="tabsNav">
+    <button class="tab-btn active" data-slide="0"><i class="fas fa-landmark"></i> 首页</button>
+    <button class="tab-btn" data-slide="1"><i class="fas fa-file-signature"></i> 股份认购协议</button>
+    <button class="tab-btn" data-slide="2"><i class="fas fa-exclamation-triangle"></i> 风险披露</button>
+    <button class="tab-btn" data-slide="3"><i class="fas fa-paperclip"></i> 附件A/B/C</button>
+    <button class="tab-btn" data-slide="4"><i class="fas fa-chart-line"></i> 投资管理协议</button>
+    <button class="tab-btn" data-slide="5"><i class="fas fa-user-shield"></i> 合格投资者 & AML</button>
+    <button class="tab-btn" data-slide="6"><i class="fas fa-handshake"></i> 联络与法律</button>
+</div>
+
+<div class="swiper">
+    <div class="swiper-wrapper">
+        <!-- 首页：基金概览 高端大气 -->
+        <div class="swiper-slide">
+            <div class="slide-content hero-glow">
+                <div class="page-badge"><i class="fas fa-chart-line"></i> 新加坡VCC架构 · 合格投资者专属基金</div>
+                <h1>掌龙算法量化对冲基金1号<br>FOF子基金</h1>
+                <div class="subhead">优先/劣后架构 · 13%严格止损 · 量化策略穿透管理</div>
+                <div class="legal-card">
+                    <div class="section-title">基金核心要素</div>
+                    <div class="stat-grid">
+                        <div class="stat-item"><div class="stat-number">S$10M</div><div>总募集规模</div></div>
+                        <div class="stat-item"><div class="stat-number">8:2</div><div>优先/劣后比例</div></div>
+                        <div class="stat-item"><div class="stat-number">7-8%</div><div>优先级固定年化</div></div>
+                        <div class="stat-item"><div class="stat-number">13%</div><div>强制止损线</div></div>
+                    </div>
+                    <div class="clause-block"><span class="clause-num">⚡ 投资策略</span> 量化多因子模型，涵盖股票、指数期货、ETF及衍生品，运用AI算法进行风险敞口调节。</div>
+                    <div class="clause-block"><span class="clause-num">🛡️ 风控机制</span> 预警线10%，止损线13%；触及止损强制清仓，优先级本金由劣后200万全额安全垫保障。</div>
+                    <div class="clause-block"><span class="clause-num">💰 收益分配</span> A类固定年化7%-8%；超额收益劣后70% / 量化团队30%（绩效提成）。</div>
+                    <div class="gold-border-bottom"></div>
+                    <div class="contact-strip" style="margin: 20px 0 10px;">
+                        <span><i class="fas fa-user-tie"></i> 合作签约BD：叶嘉蕊</span>
+                        <span><i class="fas fa-phone-alt"></i> <a href="tel:+8618266160668">18266106668</a></span>
+                        <span><i class="fas fa-envelope"></i> <a href="mailto:422406246@qq.com">422406246@qq.com</a></span>
+                    </div>
+                    <div class="disclaimer-gold"><i class="fas fa-balance-scale"></i> 本网站展示所有法律文件基于新加坡可变资本公司法及MAS监管要求制作，正式签署前须经独立新加坡律师审阅。</div>
+                </div>
+                <div class="footer-note">👇 点击顶部标签或滑动屏幕，查阅完整合同条款与附件</div>
+            </div>
+        </div>
+
+        <!-- 1. 股份认购协议 完整中英文 -->
+        <div class="swiper-slide">
+            <div class="slide-content">
+                <div class="page-badge"><i class="fas fa-file-signature"></i> 法律文件 · 执行版本</div>
+                <h1>股份认购协议 <span style="font-size: 1rem;">Subscription Agreement</span></h1>
+                <div class="legal-card">
+                    <div class="section-title">第一条 定义与解释</div>
+                    <div class="clause-block"><span class="clause-num">VCC Act：</span>《新加坡可变资本公司法2018》/ Variable Capital Companies Act 2018.<br><span class="clause-num">Stop Loss Trigger：</span>基金单位净值回撤≥13%触发强制清仓。<br><span class="clause-num">Total Subscription：</span>S$10,000,000 (优先A类 S$8M ; 劣后B类 S$2M)。</div>
+                    <div class="section-subtitle">第二条 认购与支付</div>
+                    <div class="clause-block">优先级投资人(乙方)认购A类份额S$8,000,000，劣后级投资人(丙方)认购B类份额S$2,000,000。款项于签约后5工作日内支付至基金托管账户。</div>
+                    <div class="section-subtitle">第三条 收益分配机制 (Waterfall)</div>
+                    <div class="clause-block">① 第一顺位：支付A类股份固定年化收益7%-8% (附件A确认)。② 第二顺位：剩余超额收益的70%分配给劣后级投资人，30%作为绩效提成支付给基金管理人。③ 若总收益不足支付优先固定收益，劣后方须承担全部亏损（以200万为限）保障A类本金。</div>
+                    <div class="section-subtitle">第四条 风控与止损机制</div>
+                    <div class="clause-block">预警线10%，止损线13%。触及止损线后，基金管理人须在T+1日内开始清仓，五日内完成全部平仓。A类本金由劣后资金全额保障，劣后级投资人损失以S$2,000,000为限。</div>
+                    <div class="section-subtitle">第七条 清算分配顺序</div>
+                    <div class="clause-block">清算资金顺序: ①清算费用 → ②返还A类本金 S$8,000,000 → ③支付A类未付优先收益 → ④剩余分配给劣后级。如基金资产不足，劣后方补足差额(上限200万)。</div>
+                    <div class="section-subtitle">第十一条 争议解决</div>
+                    <div class="clause-block">适用新加坡法律，由新加坡国际仲裁中心(SIAC)仲裁，仲裁地为新加坡。Governing Law: Singapore. SIAC arbitration.</div>
+                    <div class="signature-area">
+                        <div><strong>VCC基金(甲方):</strong> 掌龙算法量化对冲基金1号FOF子基金 VCC</div>
+                        <div><strong>优先级投资人(乙方):</strong> _______________</div>
+                        <div><strong>劣后级投资人(丙方):</strong> _______________</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 风险披露 -->
+        <div class="swiper-slide">
+            <div class="slide-content">
+                <div class="page-badge"><i class="fas fa-exclamation-triangle"></i> 法定披露</div>
+                <h1>风险披露声明书 <span style="font-size: 1rem;">Risk Disclosure</span></h1>
+                <div class="legal-card">
+                    <div class="section-subtitle">市场与量化策略风险</div>
+                    <p>量化模型基于历史数据，未来收益具有不确定性；极端市场回撤可能导致劣后级全部本金损失。杠杆工具会放大亏损。</p>
+                    <div class="section-subtitle">流动性风险</div>
+                    <p>市场压力时期可能无法按公允价值快速清仓，影响止损执行效率。</p>
+                    <div class="section-subtitle">托管与资产隔离风险</div>
+                    <p>资产托管于独立银行并按VCC Act第29条隔离，但托管人极端事件仍可能带来风险。</p>
+                    <div class="section-subtitle">利益冲突风险</div>
+                    <p>基金管理人同时管理多支基金，但已根据MAS指引建立冲突缓解政策。</p>
+                    <div class="section-subtitle">A类(优先级)特有风险</div>
+                    <p>固定收益低于潜在超额收益，且本金保障依赖劣后偿付能力。</p>
+                    <div class="section-subtitle">B类(劣后级)特有风险</div>
+                    <p>可能损失全部200万新元投资本金，不享有固定收益，收益不确定性极高。</p>
+                    <hr>
+                    <p><strong>本人确认已阅读并完全理解上述风险，自愿承担投资后果。</strong></p>
+                    <div class="signature-area">
+                        <div>A类签署: ___________</div>
+                        <div>B类签署: ___________</div>
+                        <div>日期: ___________</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 附件A/B/C完整 -->
+        <div class="swiper-slide">
+            <div class="slide-content">
+                <div class="page-badge"><i class="fas fa-paperclip"></i> 商业条款附件</div>
+                <h1>附件明细 · 收益率/管理人/费用</h1>
+                <div class="legal-card">
+                    <div class="section-subtitle"><i class="fas fa-percent"></i> 附件A：固定年化收益率选择</div>
+                    <table><tr><th>选项</th><th>收益率 (p.a.)</th><th>勾选</th></tr><tr><td>1</td><td>7.0%</td><td>□</td></tr><tr><td>2</td><td>7.5%</td><td>□</td></tr><tr><td>3</td><td>8.0%</td><td>□</td></tr></table>
+                    <div class="section-subtitle"><i class="fas fa-building"></i> 附件B：基金管理人资质及安排</div>
+                    <table><tr><th>项目</th><th>详情</th></tr><tr><td>基金管理人全名</td><td>持牌CMS基金管理公司（新加坡）</td></tr><tr><td>MAS牌照类型</td><td>Capital Markets Services Licence for Fund Management</td></tr><tr><td>量化团队核心成员</td><td>10年以上量化实盘经验，AI算法团队</td></tr><tr><td>杠杆限制</td><td>总杠杆不超过3倍，禁止裸卖空期权</td></tr></table>
+                    <div class="section-subtitle"><i class="fas fa-coins"></i> 附件C：费用明细表</div>
+                    <table><tr><th>费用项目</th><th>费率/标准</th></tr><tr><td>年管理费</td><td>NAV的1.5% (季度计提)</td></tr><tr><td>托管费</td><td>0.05%~0.1% p.a.</td></tr><tr><td>绩效提成</td><td>超额收益的30%</td></tr><tr><td>年度总费用上限(不含绩效)</td><td>不超过年初NAV的1.8%</td></tr></table>
+                    <div class="signature-area"><div>VCC确认: ___________</div><div>优先级确认: ___________</div><div>劣后级确认: ___________</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 投资管理协议 IMA 核心条款 -->
+        <div class="swiper-slide">
+            <div class="slide-content">
+                <div class="page-badge"><i class="fas fa-file-invoice-dollar"></i> 投资管理协议</div>
+                <h1>IMA 核心条款 <span style="font-size:1rem;">Investment Management Agreement</span></h1>
+                <div class="legal-card">
+                    <div class="section-subtitle">1. 风控执行与13%止损强制清仓</div>
+                    <p>每日实时监控最大回撤。净值回撤触及13%，管理人须于T+1交易日启动清仓，最晚T+5日内全部平仓。若未执行，董事会可直接指令托管银行强平。</p>
+                    <div class="section-subtitle">2. 利益冲突管理 (MAS SFA 04-G05)</div>
+                    <p>建立书面冲突政策：跨基金公平分配、费用透明、关联交易审批委员会。</p>
+                    <div class="section-subtitle">3. 报告义务</div>
+                    <p>每日NAV估值，周度持仓报告，月度风控指标，季度合规报告及年度经审计财务报表。</p>
+                    <div class="section-subtitle">4. 终止条款</div>
+                    <p>重大违反止损义务、牌照撤销或基金清算，VCC董事会有权立即终止IMA并追究违约责任。</p>
+                    <div class="disclaimer-gold">完整IMA与托管协议一并签署，本摘要为风控约束核心条款。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 合格投资者 & AML 表格 + 收益演示 -->
+        <div class="swiper-slide">
+            <div class="slide-content">
+                <div class="page-badge"><i class="fas fa-user-shield"></i> 合规与投资者资质</div>
+                <h1>合格投资者声明 & AML/CFT</h1>
+                <div class="legal-card">
+                    <div class="section-subtitle">附件E：合格投资者资格声明书</div>
+                    <p>本人符合新加坡《证券与期货法》合格投资者标准：个人净资产超过200万新元，或过去12个月收入不低于30万新元；机构净资产超过1000万新元。</p>
+                    <p>签字：_______________   日期：_______________</p>
+                    <hr>
+                    <div class="section-subtitle">附件F：AML/CFT信息收集表 (MAS Notice VCC-N01)</div>
+                    <table><tr><th>全名/机构名称</th><td>________________</td></tr><tr><th>资金来源</th><td>________________</td></tr><tr><th>实际受益人(UBO >25%)</th><td>________________</td></tr></table>
+                    <div class="section-subtitle">基金结构收益示例 (800/200模型)</div>
+                    <table><tr><th>场景</th><th>优先级(800万)年化</th><th>劣后级(200万)年化</th></tr><tr><td>量化模型年化60%</td><td>8% (固定)</td><td>36.4%</td></tr><tr><td>年化-10% (回撤≤13%)</td><td>本金保障</td><td>可能损失全部本金</td></tr></table>
+                    <div class="signature-area"><div>申请人签字: ___________</div><div>基金合规官: ___________</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. 联络与法律声明 -->
+        <div class="swiper-slide">
+            <div class="slide-content">
+                <div class="page-badge"><i class="fas fa-handshake"></i> 签约与联络中心</div>
+                <h1>掌龙算法量化对冲基金1号FOF子基金</h1>
+                <div class="legal-card" style="text-align: center;">
+                    <i class="fas fa-building" style="font-size: 48px; color: var(--gold); margin-bottom: 16px;"></i>
+                    <div class="contact-strip" style="background: #0F172A; justify-content: center;">
+                        <span><i class="fas fa-user-tie"></i> 合作签约BD：叶嘉蕊</span>
+                        <span><i class="fas fa-phone-alt"></i> <a href="tel:+8618266160668">18266106668</a></span>
+                        <span><i class="fas fa-envelope"></i> <a href="mailto:422406246@qq.com">422406246@qq.com</a></span>
+                    </div>
+                    <p>基金架构：新加坡VCC伞形子基金 | 监管：MAS | 托管：新加坡持牌银行</p>
+                    <div class="disclaimer-gold" style="text-align:left;">
+                        <strong>法律提示：</strong> 本网站展示合同文本均为依据新加坡VCC Act及MAS监管要求制作的法律框架模板。正式签署前必须聘请独立新加坡律师事务所进行最终审阅、定稿。任何投资决定需基于完整尽职调查。
+                    </div>
+                    <div class="signature-area" style="justify-content: center;"><div>© 2026 掌龙算法量化对冲基金1号FOF子基金 VCC</div><div>滨海湾金融中心, Singapore</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-pagination"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    const swiper = new Swiper('.swiper', {
+        direction: 'horizontal',
+        loop: false,
+        initialSlide: 0,
+        pagination: { el: '.swiper-pagination', clickable: true, dynamicBullets: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        keyboard: { enabled: true },
+        grabCursor: true,
+        speed: 550,
+    });
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    function updateActiveTab(index) {
+        tabBtns.forEach(btn => {
+            const slideIdx = parseInt(btn.dataset.slide);
+            if (slideIdx === index) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+    swiper.on('slideChange', () => updateActiveTab(swiper.activeIndex));
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.slide);
+            if (!isNaN(idx)) swiper.slideTo(idx);
+        });
+    });
+    updateActiveTab(0);
+</script>
+</body>
+</html>
